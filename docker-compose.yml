@@ -1,0 +1,27 @@
+services:
+  api:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_PATH: /app/data/bariquest.db
+      SEED_DEMO: ${SEED_DEMO:-true}
+      ALLOW_RESET: ${ALLOW_RESET:-true}
+      GEOFENCE_TOLERANCE_M: ${GEOFENCE_TOLERANCE_M:-30}
+    volumes:
+      - bariquest-data:/app/data
+    expose:
+      - "3000"
+
+  web:
+    build: ./client
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  bariquest-data:

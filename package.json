@@ -1,0 +1,15 @@
+{
+  "name": "bariquest-monorepo",
+  "private": true,
+  "description": "BariQuest, location-based serious game for the cultural heritage of Bari (PWA + API).",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "test": "npm test --prefix server",
+    "seed:demo": "npm run seed:demo --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
